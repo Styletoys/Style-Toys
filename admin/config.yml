@@ -1,0 +1,56 @@
+backend:
+  name: github
+  repo: Styletoys/Style-Toys
+  branch: main
+media_folder: images
+public_folder: /images
+locale: en
+site_url: /
+collections:
+  - name: shop
+    label: Store
+    files:
+      - name: products
+        label: Products
+        file: products.json
+        format: json
+        fields:
+          - label: Products
+            name: products
+            widget: list
+            label_singular: Product
+            summary: "{{fields.name}} - Rs {{fields.price}}"
+            fields:
+              - {label: Name, name: name, widget: string}
+              - {label: Item code, name: code, widget: string, required: false}
+              - {label: Price (Rs), name: price, widget: number, value_type: int, min: 0}
+              - label: Category
+                name: category
+                widget: select
+                options:
+                  - "Battery & Music"
+                  - "Blocks & DIY"
+                  - "Cars & Wind-up"
+                  - "Games"
+                  - "Girls & Pretend Play"
+                  - "Guns & Bubbles"
+                  - "Learning Toys"
+                  - "More Toys"
+                  - "Play Tents & Houses"
+                  - "Plush & Soft Toys"
+                  - "Remote Control"
+                  - "Super Heroes"
+                  - "Wooden Toys"
+              - {label: Photo, name: image, widget: image, required: false}
+              - {label: Pack size, name: pack, widget: string, required: false}
+              - {label: Note, name: note, widget: string, required: false}
+              - {label: Show on website, name: show, widget: boolean, default: true}
+      - name: settings
+        label: Shop settings
+        file: settings.json
+        format: json
+        fields:
+          - {label: Shop name, name: shop_name, widget: string}
+          - {label: Tagline, name: tagline, widget: string}
+          - {label: Top banner text, name: announcement, widget: string, required: false}
+          - {label: WhatsApp number (e.g. 923001234567 or 03001234567), name: whatsapp, widget: string, required: false}
