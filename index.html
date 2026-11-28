@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khilona Ghar – Toys for every age</title>
+<meta name="description" content="Building blocks, dolls, cars, puzzles and more. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf0; --ink:#1d2a5b; --blue:#2f5bea; --red:#ee4b3d; --yellow:#ffc928; --green:#27ae7a; --card:#ffffff;
+  --line:#1d2a5b;
+}
+*{box-sizing:border-box;margin:0}
+body{font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5}
+h1,h2,h3,.brand{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;border-bottom:3px solid var(--line);background:var(--yellow);position:sticky;top:0;z-index:5}
+.brand{font-size:1.6rem;font-weight:800;text-decoration:none}
+.cart-btn{font:inherit;font-weight:700;background:var(--ink);color:#fff;border:0;border-radius:999px;padding:8px 18px;cursor:pointer}
+
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:56px 5vw}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800}
+.hero p{margin:16px 0 24px;max-width:46ch;font-size:1.1rem}
+.btn{display:inline-block;font:inherit;font-weight:700;text-decoration:none;background:var(--red);color:#fff;border:3px solid var(--line);border-radius:14px;padding:12px 24px;box-shadow:4px 4px 0 var(--line);cursor:pointer}
+.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
+
+/* hero block tower, built from CSS blocks */
+.tower{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:360px;margin-inline:auto;width:100%}
+.tower i{aspect-ratio:1;border:3px solid var(--line);border-radius:12px;box-shadow:4px 4px 0 var(--line);position:relative}
+.tower i::after{content:"";position:absolute;inset:auto 22% 14% 22%;height:14%;border-radius:99px;background:rgba(255,255,255,.55)}
+.tower .b{background:var(--blue)}.tower .r{background:var(--red)}.tower .y{background:var(--yellow)}.tower .g{background:var(--green)}
+.tower .x{visibility:hidden}
+
+section.shop{padding:24px 5vw 64px}
+.shop h2{font-size:2rem;margin-bottom:16px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:inherit;font-weight:700;background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:999px;padding:6px 16px;cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--ink);color:#fff}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{font-size:4rem;display:grid;place-items:center;height:140px;border-bottom:3px solid var(--line)}
+.card .body{padding:14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.15rem}
+.card .age{font-size:.9rem;opacity:.75}
+.card .row{margin-top:auto;display:flex;justify-content:space-between;align-items:center;padding-top:8px}
+.price{font-weight:800;font-size:1.1rem}
+.add{font:inherit;font-weight:700;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:6px 14px;cursor:pointer}
+
+/* cart drawer */
+aside{position:fixed;right:0;top:0;height:100%;width:min(380px,100%);background:#fff;border-left:3px solid var(--line);padding:20px;transform:translateX(105%);transition:transform .25s;z-index:10;display:flex;flex-direction:column}
+aside.open{transform:none}
+aside h2{font-size:1.6rem;display:flex;justify-content:space-between;align-items:center}
+aside .close{font:inherit;background:none;border:0;font-size:1.6rem;cursor:pointer}
+#items{flex:1;overflow:auto;margin:16px 0;display:flex;flex-direction:column;gap:10px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px dashed #b8c0dd;padding-bottom:8px}
+.qty button{font:inherit;width:28px;height:28px;border-radius:8px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.empty{opacity:.7}
+.total{font-weight:800;font-size:1.2rem;display:flex;justify-content:space-between;margin-bottom:12px}
+.wa{background:var(--green);text-align:center;width:100%}
+.wa[aria-disabled="true"]{opacity:.5;pointer-events:none}
+
+footer{background:var(--ink);color:#fff;padding:28px 5vw;text-align:center}
+
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-top:32px}.tower{max-width:260px}}
+@media (prefers-reduced-motion:reduce){aside{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <a class="brand" href="#">Khilona Ghar</a>
+  <button class="cart-btn" id="open-cart">Cart (<span id="count">0</span>)</button>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>Toys that get played with.</h1>
+      <p>Blocks, cars, dolls and puzzles for ages 1 to 12. Pick what you like, send the order on WhatsApp, and we deliver to your door.</p>
+      <a class="btn" href="#shop">Shop toys</a>
+    </div>
+    <div class="tower" aria-hidden="true">
+      <i class="x"></i><i class="x"></i><i class="y"></i><i class="x"></i>
+      <i class="x"></i><i class="r"></i><i class="b"></i><i class="x"></i>
+      <i class="g"></i><i class="y"></i><i class="r"></i><i class="b"></i>
+      <i class="b"></i><i class="r"></i><i class="g"></i><i class="y"></i>
+    </div>
+  </div>
+
+  <section class="shop" id="shop">
+    <h2>All toys</h2>
+    <div class="filters" id="filters" role="group" aria-label="Filter by category"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Khilona Ghar, Karachi · Cash on delivery · WhatsApp: <span id="wa-show"></span></p>
+</footer>
+
+<aside id="cart" aria-label="Cart" aria-hidden="true">
+  <h2>Your cart <button class="close" id="close-cart" aria-label="Close cart">×</button></h2>
+  <div id="items"></div>
+  <div class="total"><span>Total</span><span id="total">Rs 0</span></div>
+  <a class="btn wa" id="wa" href="#" aria-disabled="true">Order on WhatsApp</a>
+</aside>
+
+<script>
+// ====== EDIT THESE ======
+const WHATSAPP = "923001234567";   // apna number, country code ke sath, bina + ke
+const PRODUCTS = [
+  {id:1, name:"Rainbow Building Blocks", cat:"Blocks", age:"3+ years", price:1800, icon:"🧱", bg:"#cfe0ff"},
+  {id:2, name:"Remote Control Car", cat:"Cars", age:"6+ years", price:3500, icon:"🏎️", bg:"#ffd6d1"},
+  {id:3, name:"Teddy Bear (Large)", cat:"Soft toys", age:"All ages", price:2200, icon:"🧸", bg:"#ffeaa8"},
+  {id:4, name:"Animal Puzzle 48 pcs", cat:"Puzzles", age:"4+ years", price:950, icon:"🧩", bg:"#c9f0de"},
+  {id:5, name:"Doll House Set", cat:"Dolls", age:"4+ years", price:4200, icon:"🏠", bg:"#ffd6d1"},
+  {id:6, name:"Toy Train Track", cat:"Cars", age:"3+ years", price:2800, icon:"🚂", bg:"#cfe0ff"},
+  {id:7, name:"Soft Rabbit", cat:"Soft toys", age:"All ages", price:1200, icon:"🐰", bg:"#ffeaa8"},
+  {id:8, name:"Magnetic Letters Board", cat:"Learning", age:"3+ years", price:1500, icon:"🔤", bg:"#c9f0de"}
+];
+// ========================
+
+const $ = s => document.querySelector(s);
+const fmt = n => "Rs " + n.toLocaleString("en-PK");
+let cart = {};          // id -> qty (memory me, refresh par reset)
+let filter = "All";
+
+const cats = ["All", ...new Set(PRODUCTS.map(p => p.cat))];
+$("#filters").innerHTML = cats.map(c => `<button aria-pressed="${c===filter}" data-c="${c}">${c}</button>`).join("");
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  filter = b.dataset.c;
+  document.querySelectorAll("#filters button").forEach(x => x.setAttribute("aria-pressed", x.dataset.c===filter));
+  renderGrid();
+});
+
+function renderGrid(){
+  $("#grid").innerHTML = PRODUCTS.filter(p => filter==="All" || p.cat===filter).map(p => `
+    <article class="card">
+      <div class="pic" style="background:${p.bg}" aria-hidden="true">${p.icon}</div>
+      <div class="body">
+        <h3>${p.name}</h3>
+        <span class="age">${p.age}</span>
+        <div class="row"><span class="price">${fmt(p.price)}</span>
+        <button class="add" data-id="${p.id}">Add to cart</button></div>
+      </div>
+    </article>`).join("");
+}
+$("#grid").addEventListener("click", e => {
+  const b = e.target.closest(".add"); if(!b) return;
+  const id = b.dataset.id; cart[id] = (cart[id]||0) + 1;
+  renderCart(); b.textContent = "Added"; setTimeout(()=>b.textContent="Add to cart", 900);
+});
+
+function renderCart(){
+  const rows = Object.entries(cart).map(([id,q]) => ({p:PRODUCTS.find(x=>x.id==id), q}));
+  const count = rows.reduce((s,r)=>s+r.q,0);
+  const total = rows.reduce((s,r)=>s+r.q*r.p.price,0);
+  $("#count").textContent = count;
+  $("#total").textContent = fmt(total);
+  $("#items").innerHTML = rows.length ? rows.map(r => `
+    <div class="item"><div><strong>${r.p.name}</strong><br>${fmt(r.p.price)}</div>
+    <div class="qty"><button data-id="${r.p.id}" data-d="-1" aria-label="Remove one">−</button> ${r.q}
+    <button data-id="${r.p.id}" data-d="1" aria-label="Add one">+</button></div></div>`).join("")
+    : `<p class="empty">Your cart is empty. Add a toy to start your order.</p>`;
+  const msg = "Assalam o Alaikum! Mujhe ye toys order karne hain:\n" +
+    rows.map(r => `- ${r.p.name} x${r.q} = ${fmt(r.p.price*r.q)}`).join("\n") + `\nTotal: ${fmt(total)}`;
+  const wa = $("#wa");
+  wa.href = rows.length ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}` : "#";
+  wa.setAttribute("aria-disabled", rows.length ? "false" : "true");
+}
+$("#items").addEventListener("click", e => {
+  const b = e.target.closest("button"); if(!b) return;
+  const id = b.dataset.id; cart[id] += Number(b.dataset.d);
+  if(cart[id] <= 0) delete cart[id];
+  renderCart();
+});
+
+const drawer = $("#cart");
+function toggle(open){ drawer.classList.toggle("open", open); drawer.setAttribute("aria-hidden", !open); }
+$("#open-cart").onclick = () => toggle(true);
+$("#close-cart").onclick = () => toggle(false);
+document.addEventListener("keydown", e => { if(e.key==="Escape") toggle(false); });
+
+$("#wa-show").textContent = "+" + WHATSAPP;
+renderGrid(); renderCart();
+</script>
+</body>
+</html>
