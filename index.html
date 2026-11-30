@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Style Toys</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffc928">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <meta name="description" content="Wooden toys, remote control cars, plush, games and more. Order on WhatsApp.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -201,6 +205,7 @@ $("#items").onclick=e=>{const b=e.target.closest("button");if(!b)return;const id
 const drawer=$("#cart"); const tog=o=>{drawer.classList.toggle("open",o);drawer.setAttribute("aria-hidden",!o);};
 $("#open-cart").onclick=()=>tog(true); $("#close-cart").onclick=()=>tog(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")tog(false);});
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js"));
 </script>
 </body>
 </html>
